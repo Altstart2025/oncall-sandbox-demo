@@ -17,3 +17,19 @@ test("an advisory without alt_band is rejected", () => {
   const { alt_band, ...rest } = v2;
   assert.throws(() => validateAdvisory(rest), ContractError);
 });
+
+const v3 = { id: "ADV-2001", region: "EU-WEST", severity: { level: "elevated" }, altitude: "FL200-FL300", issued_at: "2026-12-15T22:00:00Z" };
+
+test("a v3 advisory passes the contract", () => {
+  assert.deepEqual(validateAdvisory(v3), v3);
+});
+
+test("a v3 advisory without severity.level is rejected", () => {
+  const { severity, ...rest } = v3;
+  assert.throws(() => validateAdvisory(rest), ContractError);
+});
+
+test("a v3 advisory without altitude is rejected", () => {
+  const { altitude, ...rest } = v3;
+  assert.throws(() => validateAdvisory(rest), ContractError);
+});
